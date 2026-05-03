@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>iTrack – Attendance & Fines</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="s-welcome" class="screen active">
+  <div class="welcome-bg">
+    <div class="grid-lines"></div>
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  </div>
+  <div class="welcome-content">
+    <div class="welcome-logo">
+      <img src="images/logo.png" alt="iTrack" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <div style="display:none;font-size:38px;font-weight:900;letter-spacing:-1px;color:#fff">i<span style="color:var(--gold)">Track</span></div>
+      <div class="logo-tagline">Attendance &amp; Fines Management</div>
+    </div>
+    <div class="welcome-btns">
+      <button class="btn btn-gold" onclick="goTo('s-login')">
+        <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Log In
+      </button>
+      <button class="btn btn-outline" onclick="goTo('s-signup')">
+        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Sign Up
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="s-login" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-hero">
+      <img src="images/logo.png" alt="iTrack" class="auth-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <div style="display:none;font-size:28px;font-weight:900;color:#fff">i<span style="color:var(--gold)">Track</span></div>
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to continue</div>
+    </div>
+    <div class="auth-body">
+      <div id="login-error" class="error-box">Invalid credentials. Please try again.</div>
+      <button class="btn btn-social" onclick="socialLogin('google')">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google
+      </button>
+      <button class="btn btn-social" style="margin-top:10px" onclick="socialLogin('facebook')">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Continue with Facebook
+      </button>
+      <div class="social-divider"><span>or sign in with email</span></div>
+      <div class="field">
+        <div class="field-row"><label>Email</label><button class="link-btn" onclick="openModal('m-forgot')">Forgot password?</button></div>
+        <div class="field-wrap">
+          <svg class="field-icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input type="email" id="login-email" placeholder="you@email.com" value="demo@itrack.app"/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="field-wrap">
+          <svg class="field-icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="login-pass" placeholder="••••••••" value="password"/>
+          <button class="pw-toggle" onclick="togglePw('login-pass',this)"><svg class="icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="doLogin()">Sign In <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      <div class="auth-footer">No account? <button class="link-btn" onclick="goTo('s-signup')">Sign Up</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="s-signup" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-hero">
+      <img src="images/logo.png" alt="iTrack" class="auth-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+      <div style="display:none;font-size:28px;font-weight:900;color:#fff">i<span style="color:var(--gold)">Track</span></div>
+      <div class="auth-title">Create account</div><div class="auth-sub">Join iTrack today</div>
+    </div>
+    <div class="auth-body">
+      <button class="btn btn-social" onclick="socialLogin('google')">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Sign up with Google
+      </button>
+      <button class="btn btn-social" style="margin-top:10px" onclick="socialLogin('facebook')">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Sign up with Facebook
+      </button>
+      <div class="social-divider"><span>or sign up with email</span></div>
+      <div class="field"><label>Full Name</label><div class="field-wrap"><svg class="field-icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" id="su-name" placeholder="Juan Dela Cruz"/></div></div>
+      <div class="field"><label>Email</label><div class="field-wrap"><svg class="field-icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" id="su-email" placeholder="you@email.com"/></div></div>
+      <div class="field"><label>Password</label><div class="field-wrap"><svg class="field-icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="password" id="su-pass" placeholder="Min 8 characters"/><button class="pw-toggle" onclick="togglePw('su-pass',this)"><svg class="icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <button class="btn btn-gold" onclick="doSignup()">Create Account <svg class="icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      <div class="auth-footer">Have an account? <button class="link-btn" onclick="goTo('s-login')">Log In</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="s-app" class="screen">
+  <div class="app-inner">
+    <div class="app-topbar">
+      <div class="app-logo">
+        <img src="images/logo.png" alt="iTrack" class="app-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <div style="display:none;font-size:18px;font-weight:900;letter-spacing:-.5px;color:#fff">i<span style="color:var(--gold)">Track</span></div>
+      </div>
+      <div id="top-avatar" class="top-avatar" onclick="switchPage('profile')">JD</div>
+    </div>
+    <div class="app-pages">
+      <!-- CLASSES PAGE -->
+      <div id="p-classes" class="page active">
+        <div class="page-hero">
+          <div class="page-hero-title">My Classes</div>
+          <div class="page-hero-sub">Manage attendance and fines</div>
+        </div>
+        <div class="search-wrap">
+          <svg class="icon-sm" style="stroke:var(--text3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="class-search" placeholder="Search classes…" oninput="renderClasses()"/>
+        </div>
+        <div class="sort-bar">
+          <button class="btn btn-ghost btn-sm" onclick="toggleSortMenu()" style="border-radius:50px">⚙ Sort</button>
+          <div id="sort-menu" class="sort-menu">
+            <button class="sort-menu-item" onclick="setSortMode('latest');toggleSortMenu()" data-mode="latest">Latest</button>
+            <button class="sort-menu-item" onclick="setSortMode('alpha');toggleSortMenu()" data-mode="alpha">A–Z</button>
+          </div>
+        </div>
+        <div class="section-header"><div class="section-title">Created</div><button class="see-all" onclick="openSeeAll('created')">See all</button></div>
+        <div id="created-classes"></div>
+        <div class="section-header"><div class="section-title">Joined</div><button class="see-all" onclick="openSeeAll('joined')">See all</button></div>
+        <div id="joined-classes"></div>
+        <div class="section-gap"></div>
+      </div>
+      <!-- NOTIFICATIONS -->
+      <div id="p-notifications" class="page">
+        <div class="page-pad">
+          <div style="font-size:20px;font-weight:900;margin:8px 0 20px;letter-spacing:-.5px">Notifications</div>
+          <div id="notif-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+      <!-- PROFILE -->
+      <div id="p-profile" class="page">
+        <div class="profile-hero">
+          <div class="profile-avatar-big" id="profile-initials">JD</div>
+          <div class="profile-name" id="profile-name-disp">Juan Dela Cruz</div>
+          <div class="profile-email" id="profile-email-disp">demo@itrack.app</div>
+        </div>
+        <div class="page-pad">
+          <div class="profile-stats">
+            <div class="profile-stat"><div class="profile-stat-val" id="ps-classes">4</div><div class="profile-stat-label">Classes</div></div>
+            <div class="profile-stat"><div class="profile-stat-val" id="ps-att">92%</div><div class="profile-stat-label">Attendance</div></div>
+            <div class="profile-stat"><div class="profile-stat-val text-red" id="ps-fines">₱50</div><div class="profile-stat-label">Fines</div></div>
+          </div>
+          <div class="settings-card">
+            <div class="section-title" style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Account</div>
+            <div class="settings-row" onclick="openModal('m-change-pw')"><span class="settings-label">Change Password</span><span class="settings-val">›</span></div>
+            <div class="settings-row" onclick="openModal('m-edit-profile')"><span class="settings-label">Edit Profile</span><span class="settings-val">›</span></div>
+          </div>
+          <button class="btn btn-danger" style="width:100%;border-radius:50px" onclick="doLogout()">Log Out</button>
+        </div>
+      </div>
+      <!-- SETTINGS -->
+      <div id="p-settings" class="page">
+        <div class="page-pad">
+          <div style="font-size:20px;font-weight:900;margin:8px 0 20px;letter-spacing:-.5px">Settings</div>
+          <div class="settings-card">
+            <div class="section-title" style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Appearance</div>
+            <div class="settings-row" onclick="openModal('m-theme-settings')"><span class="settings-label">Theme</span><span class="settings-val" id="theme-display">Dark ›</span></div>
+            <div class="settings-row" onclick="openModal('m-language-settings')"><span class="settings-label">Language</span><span class="settings-val" id="language-display">English ›</span></div>
+          </div>
+          <div class="settings-card">
+            <div class="section-title" style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Notifications</div>
+            <div class="settings-row"><span class="settings-label">Push Notifications</span><label class="toggle"><input type="checkbox" id="push-notif-toggle" checked onchange="updateNotifSettings()"/><span class="toggle-slider"></span></label></div>
+            <div class="settings-row"><span class="settings-label">Fine Reminders</span><label class="toggle"><input type="checkbox" id="fine-reminder-toggle" checked onchange="updateNotifSettings()"/><span class="toggle-slider"></span></label></div>
+            <div class="settings-row"><span class="settings-label">Notification Sound</span><label class="toggle"><input type="checkbox" id="notif-sound-toggle" checked onchange="updateNotifSettings()"/><span class="toggle-slider"></span></label></div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-row" onclick="openModal('m-help-faq')">
+              <span class="settings-label">Help &amp; FAQs</span>
+              <span class="settings-val">
+                <svg class="icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                ›
+              </span>
+            </div>
+            <div class="settings-row" onclick="deleteAccountConfirm()"><span class="settings-label text-red">Delete Account</span><span class="settings-val text-red">›</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-btn active" id="nav-classes" onclick="switchPage('classes')">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-label">Classes</span>
+      </button>
+      <button class="nav-btn" id="nav-notifications" onclick="switchPage('notifications')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="nav-label">Notifs</span>
+      </button>
+      <div class="nav-center">
+        <button class="nav-fab" id="fab-btn" onclick="toggleFab()">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+      <button class="nav-btn" id="nav-profile" onclick="switchPage('profile')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="nav-label">Profile</span>
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="switchPage('settings')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">Settings</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="fab-overlay" id="fab-overlay" onclick="closeFab()"></div>
+<div class="fab-actions" id="fab-actions">
+  <button class="fab-action-btn fab-action-create" onclick="openModal('m-create-class');closeFab()">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Create Class
+  </button>
+  <button class="fab-action-btn fab-action-join" onclick="openModal('m-join-class');closeFab()">
+    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Join Class
+  </button>
+</div>
+
+<!-- CLASS VIEW -->
+<div id="s-class" class="screen" style="flex-direction:column">
+  <div class="class-topbar">
+    <div class="class-topbar-inner">
+      <button class="back-btn" onclick="goBack('s-app')"><svg class="icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+      <div class="class-topbar-name" id="cv-class-name" style="cursor:pointer;padding:0 12px" ondblclick="makeClassNameEditable()">Class Name</div>
+      <input type="text" id="cv-class-name-edit" style="display:none;flex:1;padding:8px 12px;background:var(--surface2);border:1px solid var(--gold);border-radius:8px;color:var(--text);font-weight:700" onblur="saveClassName()" onkeydown="if(event.key==='Enter')saveClassName()"/>
+      <div class="class-topbar-role" id="cv-class-role">Admin</div>
+    </div>
+  </div>
+  <div class="class-tabs" id="cv-tabs"></div>
+  <div class="class-inner" id="cv-inner">
+    <!-- DASHBOARD (admin) -->
+    <div id="cp-dashboard" class="class-page active">
+      <div class="ov-grid">
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="ov-val" id="ov-members">25</div><div class="ov-label">Members</div></div>
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="ov-val text-red" id="ov-fines">₱0</div><div class="ov-label">Fines</div></div>
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ov-val text-green" id="ov-rate">—</div><div class="ov-label">Attendance</div></div>
+      </div>
+      <div class="cal-card">
+        <div class="cal-header"><div class="cal-title" id="cal-title">April 2026</div><div class="cal-nav-btns"><button class="cal-nav-btn" onclick="calNav(-1)">‹</button><button class="cal-nav-btn" onclick="calNav(1)">›</button></div></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+    </div>
+    <!-- MEMBERS (admin) -->
+    <div id="cp-members" class="class-page">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:8px;align-items:center;position:relative">
+        <div style="position:relative">
+          <button class="btn btn-ghost btn-sm" onclick="toggleMemberSortMenu()" style="border-radius:50px">⚙ Sort</button>
+          <div id="member-sort-menu" class="sort-menu">
+            <button class="sort-menu-item" onclick="setMemberSort('latest');toggleMemberSortMenu()" data-mode="latest">Latest</button>
+            <button class="sort-menu-item" onclick="setMemberSort('alpha');toggleMemberSortMenu()" data-mode="alpha">A–Z</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('m-bulk-import')">Import CSV</button>
+          <button class="btn btn-gold btn-sm" onclick="openModal('m-add-member')">+ Add Student</button>
+          <button class="btn btn-ghost btn-sm" id="pending-requests-btn" onclick="openPendingModal()" style="display:none">Pending <span id="pending-count" style="display:none;background:var(--red);color:white;border-radius:50%;width:18px;height:18px;font-size:10px;display:inline-flex;align-items:center;justify-content:center;margin-left:4px">0</span></button>
+        </div>
+      </div>
+      <div class="search-wrap" style="margin:0 0 12px">
+        <svg class="icon-sm" style="stroke:var(--text3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="member-search" placeholder="Search members…" oninput="renderMembers()"/>
+      </div>
+      <div id="cv-members-list"></div>
+      <div id="members-pagination" style="display:none"></div>
+    </div>
+    <!-- EVENTS (admin) -->
+    <div id="cp-events" class="class-page">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn btn-gold btn-sm" onclick="openModal('m-add-event')" id="add-event-btn">+ Add Event</button>
+      </div>
+      <div class="search-wrap" style="margin:0 0 12px">
+        <svg class="icon-sm" style="stroke:var(--text3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="event-search" placeholder="Search events…" oninput="renderEvents()"/>
+      </div>
+      <div id="cv-events-list" class="events-grid"></div>
+    </div>
+    <!-- CLASS SETTINGS (admin) -->
+    <div id="cp-class-settings" class="class-page">
+      <!-- Invite Section -->
+      <div class="invite-section">
+        <div class="invite-title">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Invite Members
+        </div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px">Invite Link</div>
+        <div class="copy-box"><span class="copy-val" id="cs-invite-link">https://itrack.app/join/—</span><button class="copy-btn" onclick="copyText('cs-invite-link','Link copied!')"><svg class="icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px">Join Code</div>
+        <div class="copy-box"><span class="copy-val" id="cs-join-code">—</span><button class="copy-btn" onclick="copyText('cs-join-code','Code copied!')"><svg class="icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-row" onclick="makeClassNameEditableSettings()" style="cursor:pointer"><span class="settings-label">Class Name</span><span class="settings-val" id="cs-name-disp">—</span></div>
+        <input type="text" id="cs-name-edit" style="display:none;width:100%;padding:10px;margin-top:8px;background:var(--surface2);border:1px solid var(--gold);border-radius:8px;color:var(--text);font-weight:700" onblur="saveClassNameFromSettings()" onkeydown="if(event.key==='Enter')saveClassNameFromSettings()"/>
+        <div class="settings-row"><span class="settings-label">Members</span><span class="settings-val" id="cs-members-disp">—</span></div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-row" onclick="openModal('m-att-mode')"><span class="settings-label">Attendance Mode</span><span class="settings-val" id="cs-att-mode-disp">Full ›</span></div>
+        <div class="settings-row" onclick="openModal('m-fine-settings')"><span class="settings-label">Fine Amounts (per slot)</span><span class="settings-val" id="cs-fine-disp">₱25 each ›</span></div>
+        <div class="settings-row" onclick="openModal('m-payment-channel')"><span class="settings-label">Payment Channel / QR</span><span class="settings-val" id="cs-pay-disp">Set up ›</span></div>
+        <div class="settings-row" onclick="openModal('m-pending-payments')"><span class="settings-label">Pending Payments</span><span class="settings-val" id="cs-pending-disp"><span class="pill pill-gold">0</span> ›</span></div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-row"><span class="settings-label">Require Approval to Join</span><label class="toggle"><input type="checkbox" id="cs-approval-toggle" checked onchange="saveClassSettings()"/><span class="toggle-slider"></span></label></div>
+        <div class="settings-row"><span class="settings-label">Include Admin in Attendance</span><label class="toggle"><input type="checkbox" id="cs-admin-att-toggle" onchange="saveClassSettings()"/><span class="toggle-slider"></span></label></div>
+        <div class="settings-row"><span class="settings-label">Auto Save Attendance</span><label class="toggle"><input type="checkbox" id="cs-auto-save-toggle" onchange="saveClassSettings()"/><span class="toggle-slider"></span></label></div>
+      </div>
+      <button class="btn btn-danger" style="width:100%;border-radius:50px;margin-top:4px" onclick="openModal('m-leave-confirm')">Leave / Delete Class</button>
+    </div>
+    <!-- MEMBER DASHBOARD -->
+    <div id="cp-my-dash" class="class-page">
+      <div class="ov-grid">
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ov-val text-green" id="mdb-present">0</div><div class="ov-label">Present</div></div>
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="ov-val text-red" id="mdb-absent">0</div><div class="ov-label">Absent</div></div>
+        <div class="ov-card"><div class="ov-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="ov-val text-red" id="mdb-fines">₱0</div><div class="ov-label">Fines</div></div>
+      </div>
+      <div id="cp-member-activity"></div>
+    </div>
+    <!-- MEMBER ATTENDANCE -->
+    <div id="cp-my-att" class="class-page"><div id="cv-my-att-list"></div></div>
+    <!-- MEMBER FINES -->
+    <div id="cp-my-fines" class="class-page"><div id="cv-my-fines-list"></div></div>
+    <!-- ANNOUNCEMENTS -->
+    <div id="cp-announcements" class="class-page">
+      <div id="cv-announcements-list">
+        <div class="announcement-card"><div class="ann-title">Finals Attendance Reminder</div><div class="ann-meta">May 28, 2026 · 8:00 AM</div><div class="ann-body">Please be on time. All slots will be marked strictly this session.</div></div>
+        <div class="announcement-card" style="margin-top:10px"><div class="ann-title">UI/UX Workshop</div><div class="ann-meta">May 20, 2026 · 9:00 AM</div><div class="ann-body">Join us for an amazing workshop on UI/UX design principles and practices!</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATTENDANCE SCREEN -->
+<div id="s-attendance" class="screen" style="flex-direction:column">
+  <div class="att-topbar">
+    <div class="att-topbar-row">
+      <button class="back-btn" onclick="goBack('s-class')"><svg class="icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="exportAttCSV()">CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportAttExcel()">Excel</button>
+      </div>
+    </div>
+    <div class="att-event-name" id="att-event-name">Event Name</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div class="att-event-sub" id="att-event-sub"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Mark attendance below</div>
+      <span id="att-save-indicator" style="display:none;font-size:12px;color:var(--text3);animation:pulse 1.5s infinite;white-space:nowrap"><svg style="width:12px;height:12px;display:inline;stroke:currentColor;fill:none;stroke-width:2;margin-right:4px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>Detecting…</span>
+    </div>
+  </div>
+  <div class="att-summary">
+    <div class="att-sum-item"><div class="att-sum-val text-green" id="sum-present">0</div><div class="att-sum-label">Present</div></div>
+    <div class="att-sum-item"><div class="att-sum-val text-red" id="sum-absent">0</div><div class="att-sum-label">Absent</div></div>
+    <div class="att-sum-item"><div class="att-sum-val" id="sum-total">0</div><div class="att-sum-label">Total</div></div>
+    <div class="att-sum-item"><div class="att-sum-val text-red" id="sum-fines">₱0</div><div class="att-sum-label">Fines</div></div>
+  </div>
+  <div class="att-toolbar">
+    <div class="att-search-wrap"><svg class="icon-sm" style="stroke:var(--text3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="att-search" placeholder="Search member…" oninput="filterAttSheet()"/></div>
+    <select id="att-filter" class="att-filter-sel" onchange="filterAttSheet()"><option value="all">All</option><option value="present">Present Only</option><option value="absent">Absent Only</option></select>
+    <button class="btn btn-success btn-sm" onclick="markAllPresent()">All Present</button>
+    <button class="btn btn-danger btn-sm" onclick="markAllAbsent()">All Absent</button>
+  </div>
+  <div class="att-table-wrap">
+    <table class="att-table" id="att-sheet-table">
+      <thead id="att-thead"><tr></tr></thead>
+      <tbody id="att-sheet-body"></tbody>
+    </table>
+  </div>
+  <div class="att-save-wrap">
+    <div id="att-auto-save-indicator" style="display:none;text-align:center;font-size:12px;font-family:var(--mono);color:var(--emerald);margin-bottom:8px">✓ Auto-saved</div>
+    <div id="att-saved-indicator" style="display:none;text-align:center;font-size:12px;font-family:var(--mono);color:var(--emerald);margin-bottom:8px">Saved successfully</div>
+    <button class="btn btn-gold" style="width:100%;border-radius:50px" onclick="saveAttendance()">Save Attendance</button>
+  </div>
+</div>
+
+<!-- ══ MODALS ══ -->
+
+<!-- FORGOT PASSWORD -->
+<div class="modal-overlay" id="m-forgot">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-forgot')">✕</button>
+    <div class="modal-title">Reset Password</div><div class="modal-sub">We'll send a reset link to your email.</div>
+    <div class="modal-field"><label>Email</label><input type="email" id="forgot-email" placeholder="your@email.com"/></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-forgot')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="sendReset()">Send Link</button></div>
+  </div>
+</div>
+
+<!-- EMAIL VERIFICATION -->
+<div class="modal-overlay" id="m-verify-email">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-verify-email')">✕</button>
+    <div class="modal-title">Verify Your Email</div><div class="modal-sub">Check your email for a verification link.</div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px;margin:16px 0;text-align:center">
+      <div style="font-size:13px;color:var(--text2)">We've sent a confirmation link to:</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-top:8px" id="verify-email-display">your@email.com</div>
+    </div>
+    <div style="font-size:12px;color:var(--text3);text-align:center;margin:16px 0">Click the link in the email to verify your account. This may take a few minutes to arrive.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-verify-email')">I'll verify later</button>
+      <button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="resendVerificationEmail()">Resend Email</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD -->
+<div class="modal-overlay" id="m-change-pw">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-change-pw')">✕</button>
+    <div class="modal-title">Change Password</div><div class="modal-sub">Enter your current password to continue.</div>
+    <div class="modal-field"><label>Current Password</label><div style="position:relative"><input type="password" id="cpw-cur" placeholder="••••••••" style="width:100%;padding:12px 44px 12px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--sans);font-size:14px;color:var(--text);outline:none"/><button class="pw-toggle" onclick="togglePw('cpw-cur',this)"><svg class="icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="modal-field"><label>New Password</label><div style="position:relative"><input type="password" id="cpw-new" placeholder="Min 8 characters" style="width:100%;padding:12px 44px 12px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--sans);font-size:14px;color:var(--text);outline:none"/><button class="pw-toggle" onclick="togglePw('cpw-new',this)"><svg class="icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="modal-field"><label>Confirm New Password</label><div style="position:relative"><input type="password" id="cpw-confirm" placeholder="Repeat new password" style="width:100%;padding:12px 44px 12px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:var(--sans);font-size:14px;color:var(--text);outline:none"/><button class="pw-toggle" onclick="togglePw('cpw-confirm',this)"><svg class="icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div id="cpw-err" style="display:none;font-size:12px;color:var(--red);margin-bottom:10px;font-family:var(--mono)"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-change-pw')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="changePassword()">Update</button></div>
+  </div>
+</div>
+
+<!-- CREATE CLASS -->
+<div class="modal-overlay" id="m-create-class">
+  <div class="modal" id="create-class-modal-inner">
+    <div class="modal-drag"></div>
+    <div id="create-class-form">
+      <div class="modal-title">Create Class</div><div class="modal-sub">Set up a new class for attendance tracking.</div>
+      <div class="modal-field"><label>Class Name *</label><input type="text" id="new-class-name" placeholder="e.g. iTrack Organization"/></div>
+      <div class="modal-field"><label>Description</label><textarea id="new-class-desc" placeholder="Brief description…"></textarea></div>
+      <div class="modal-divider"></div>
+      <div class="modal-section-title">Class Settings</div>
+      <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Require Approval to Join</span><label class="toggle"><input type="checkbox" id="nc-approval" checked/><span class="toggle-slider"></span></label></div>
+      <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Include Admin in Attendance</span><label class="toggle"><input type="checkbox" id="nc-admin-att"/><span class="toggle-slider"></span></label></div>
+      <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-create-class')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="createClass()">Create Class</button></div>
+    </div>
+    <div id="create-class-success" style="display:none">
+      <div class="success-screen">
+        <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="success-title">Class Created!</div>
+        <div class="success-sub">Share the invite link or code with your members.</div>
+        <div style="width:100%;margin-bottom:8px">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px">Invite Link</div>
+          <div class="copy-box"><span class="copy-val" id="invite-link">https://itrack.app/join/ABC123</span><button class="copy-btn" onclick="copyText('invite-link','Link copied!')"><svg class="icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px">Join Code</div>
+          <div class="copy-box"><span class="copy-val" id="join-code">ABC123</span><button class="copy-btn" onclick="copyText('join-code','Code copied!')"><svg class="icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;border-radius:50px;margin-bottom:8px" onclick="goToNewClass()">Go to Class</button>
+        <button class="btn btn-ghost btn-sm" style="border-radius:50px" onclick="closeModal('m-create-class')">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN CLASS -->
+<div class="modal-overlay" id="m-join-class">
+  <div class="modal" style="padding-bottom:40px">
+    <div class="modal-drag"></div>
+    <div class="modal-title">Join Class</div><div class="modal-sub">Enter the class code shared by your admin.</div>
+    <div class="modal-field"><label>Class Code</label><input type="text" id="join-code-input" placeholder="e.g. ABC123" style="text-transform:uppercase;font-family:var(--mono);letter-spacing:.1em"/></div>
+    <button class="btn btn-gold" style="width:100%;border-radius:50px" onclick="joinClass()">Join Class</button>
+  </div>
+</div>
+
+<!-- ADD EVENT -->
+<div class="modal-overlay" id="m-add-event">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-add-event')">✕</button>
+    <div class="modal-title">Add Event</div><div class="modal-sub">Create a new attendance event.</div>
+    <div class="modal-field"><label>Event Name *</label><input type="text" id="new-event-name" placeholder="e.g. IT Day D-1"/></div>
+    <div class="modal-field"><label>Date *</label><input type="date" id="new-event-date"/></div>
+    <div class="modal-field"><label>Description (optional)</label><input type="text" id="new-event-desc" placeholder="Brief description"/></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-add-event')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="addEvent()">Add Event</button></div>
+  </div>
+</div>
+
+<!-- EDIT EVENT -->
+<div class="modal-overlay" id="m-edit-event">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-edit-event')">✕</button>
+    <div class="modal-title">Edit Event</div><div class="modal-sub">Update event details.</div>
+    <div class="modal-field"><label>Event Name *</label><input type="text" id="edit-event-name" placeholder="e.g. IT Day D-1"/></div>
+    <div class="modal-field"><label>Date *</label><input type="date" id="edit-event-date"/></div>
+    <div class="modal-field"><label>Description (optional)</label><input type="text" id="edit-event-desc" placeholder="Brief description"/></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-edit-event')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveEditEvent()">Save Changes</button></div>
+  </div>
+</div>
+
+<!-- ADD MEMBER -->
+<div class="modal-overlay" id="m-add-member">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-add-member')">✕</button>
+    <div class="modal-title">Add Student</div><div class="modal-sub">Manually add a student to this class.</div>
+    <div class="modal-field"><label>Full Name *</label><input type="text" id="am-name" placeholder="Juan Dela Cruz"/></div>
+    <div class="modal-field"><label>Student ID *</label><input type="text" id="am-id" placeholder="2024-00123" style="font-family:var(--mono)"/></div>
+    <div class="modal-field"><label>Email</label><input type="email" id="am-email" placeholder="student@email.com"/></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-add-member')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="addMember()">Add Student</button></div>
+  </div>
+</div>
+
+<!-- PENDING REQUESTS MODAL -->
+<div class="modal-overlay" id="m-pending-requests">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:80vh;overflow-y:auto">
+    <button class="modal-close" onclick="closeModal('m-pending-requests')">✕</button>
+    <div class="modal-title">Pending Requests</div><div class="modal-sub">Approve or reject student requests to join.</div>
+    <div id="pending-modal-list" style="margin:16px 0"></div>
+  </div>
+</div>
+
+<!-- ATTENDANCE MODE -->
+<div class="modal-overlay" id="m-att-mode">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-att-mode')">✕</button>
+    <div class="modal-title">Attendance Mode</div>
+    <div class="modal-sub">Choose which time slots to track. Fines are based on the active slots.</div>
+    <div id="att-mode-full" class="att-mode-option selected" onclick="selectAttMode('full')">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Full Mode</div><div class="att-mode-desc">AM In · AM Out · PM In · PM Out (4 slots)</div></div>
+    </div>
+    <div id="att-mode-simple" class="att-mode-option" onclick="selectAttMode('simple')">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Simple Mode</div><div class="att-mode-desc">AM In · PM Out only (2 slots)</div></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-att-mode')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveAttMode()">Save</button></div>
+  </div>
+</div>
+
+<!-- FINE SETTINGS -->
+<div class="modal-overlay" id="m-fine-settings">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-fine-settings')">✕</button>
+    <div class="modal-title">Fine Amounts</div><div class="modal-sub">Set per-slot fine values for each absent slot.</div>
+    <div id="fine-settings-fields"></div>
+    <div style="background:var(--gold-dim);border:1px solid rgba(245,184,0,.3);border-radius:var(--r-sm);padding:12px 14px;font-size:13px;margin-bottom:4px">Max fine per day: <strong class="mono text-gold" id="fine-preview-total">₱100</strong></div>
+    <div class="modal-divider"></div>
+    <div class="modal-section-title">Reference Number Format</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="modal-field"><label>Min Digits</label><input type="number" id="fs-ref-min" value="10" min="1" max="20"/></div>
+      <div class="modal-field"><label>Max Digits</label><input type="number" id="fs-ref-max" value="12" min="1" max="20"/></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-fine-settings')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveFineSettings()">Save</button></div>
+  </div>
+</div>
+
+<!-- PAYMENT CHANNEL -->
+<div class="modal-overlay" id="m-payment-channel">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-payment-channel')">✕</button>
+    <div class="modal-title">Payment Channel</div><div class="modal-sub">Students will see this when paying fines.</div>
+    <div class="modal-field"><label>Payment Label</label><input type="text" id="pc-label" placeholder="e.g. GCash" value="GCash"/></div>
+    <div class="modal-field"><label>Account Name</label><input type="text" id="pc-name" placeholder="Juan Dela Cruz"/></div>
+    <div class="modal-field"><label>Account Number</label><input type="text" id="pc-number" placeholder="+63 917 000 0000" style="font-family:var(--mono)"/></div>
+    <div class="modal-field"><label>Instructions (optional)</label><input type="text" id="pc-instr" placeholder="Include your name in remarks"/></div>
+    <div class="modal-field">
+      <label>QR Code Image</label>
+      <div class="upload-zone" id="qr-upload-zone" onclick="document.getElementById('qr-file-input').click()">
+        <div id="qr-upload-preview"><div class="upload-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div class="upload-text"><strong>Click to upload QR</strong></div><div class="upload-text" style="font-size:11px;margin-top:4px">PNG, JPG</div></div>
+      </div>
+      <input type="file" id="qr-file-input" accept="image/*" style="display:none" onchange="handleQRSelect(this)"/>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-payment-channel')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="savePaymentChannel()">Save</button></div>
+  </div>
+</div>
+
+<!-- PAY FINE (member) -->
+<div class="modal-overlay" id="m-pay-fine">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-pay-fine')">✕</button>
+    <div class="modal-title">Pay Fine</div>
+    <div class="modal-sub" id="pay-fine-sub">Amount due</div>
+    <!-- pay mode toggle -->
+    <div style="display:flex;gap:8px;margin-bottom:14px" id="pay-mode-toggle">
+      <button class="btn btn-gold btn-sm" id="pay-all-btn" style="flex:1" onclick="setPayMode('all')">Pay All</button>
+      <button class="btn btn-ghost btn-sm" id="pay-slot-btn" style="flex:1" onclick="setPayMode('slot')">Pay per Slot</button>
+    </div>
+    <div id="pay-slot-select" style="display:none;margin-bottom:14px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:8px">Select slots to pay</div>
+      <div id="pay-slot-checkboxes"></div>
+      <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--text)">Total: <span class="mono text-gold" id="pay-selected-total">₱0</span></div>
+    </div>
+    <div class="pay-channel-display">
+      <img id="pay-qr-img" class="pay-qr-img" src="" alt="" style="display:none"/>
+      <div class="pay-channel-label" id="pay-ch-label">GCash</div>
+      <div class="pay-channel-name" id="pay-ch-name">—</div>
+      <div class="pay-channel-number" id="pay-ch-number">—</div>
+      <div class="pay-channel-instr" id="pay-ch-instr" style="display:none"></div>
+    </div>
+    <div class="modal-field">
+      <label>Reference Number *</label>
+      <input type="text" id="pay-ref" placeholder="e.g. 1234567890" style="font-family:var(--mono);letter-spacing:.05em" oninput="validateRef()"/>
+      <span class="ref-validate" id="ref-validate"></span>
+    </div>
+    <div class="modal-field">
+      <label>Payment Screenshot *</label>
+      <div class="upload-zone" id="pay-screenshot-zone" onclick="document.getElementById('pay-screenshot-input').click()">
+        <div id="pay-screenshot-preview"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="upload-text"><strong>Click to upload</strong></div><div class="upload-text" style="font-size:11px;margin-top:4px">PNG, JPG up to 5MB</div></div>
+      </div>
+      <input type="file" id="pay-screenshot-input" accept="image/*" style="display:none" onchange="handleScreenshotSelect(this)"/>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-pay-fine')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="submitPayment()">Submit Payment</button></div>
+  </div>
+</div>
+
+<!-- PENDING PAYMENTS (admin) -->
+<div class="modal-overlay" id="m-pending-payments">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:85vh">
+    <button class="modal-close" onclick="closeModal('m-pending-payments')">✕</button>
+    <div class="modal-title">Payment Verification</div><div class="modal-sub">Review student payment submissions.</div>
+    <div id="pending-payments-list"><div style="text-align:center;padding:40px;color:var(--text3)">No pending payments</div></div>
+    <div style="margin-top:8px;font-weight:800;font-size:14px;color:var(--text);margin-bottom:12px">Payment History</div>
+    <div id="payment-history-list" style="max-height:200px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- STUDENT PROFILE -->
+<div class="modal-overlay" id="m-student-profile">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:90vh">
+
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+      <div class="member-avatar" id="sp-avatar" style="width:48px;height:48px;font-size:17px;flex-shrink:0">JS</div>
+      <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:900;color:var(--text)" id="sp-name">Student</div><div style="font-size:11px;font-family:var(--mono);color:var(--text2)" id="sp-meta">ID · email</div></div>
+      <button class="modal-close" onclick="closeModal('m-student-profile')" style="position:static;width:28px;height:28px;margin:0">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+      <button class="btn btn-ghost btn-sm" onclick="resetStudentPw()" style="flex:1;min-width:100px">Reset PW</button>
+      <button class="btn btn-sm" id="sp-suspend-btn" onclick="toggleSuspend()" style="flex:1;min-width:100px">Suspend</button>
+      <button class="btn btn-sm btn-ghost" id="sp-promote-btn" onclick="togglePromote()" style="display:none;flex:1;min-width:100px">Promote</button>
+    </div>
+    <div id="sp-status-badge" class="pill pill-green" style="margin-bottom:16px">Active</div>
+    <div class="profile-tabs-row">
+      <button class="profile-tab-btn active" onclick="switchProfileTab('sp-att',this)">Attendance</button>
+      <button class="profile-tab-btn" onclick="switchProfileTab('sp-fines',this)">Fines</button>
+      <button class="profile-tab-btn" onclick="switchProfileTab('sp-payments',this)">Payments</button>
+    </div>
+    <div id="sp-att" class="profile-tab-content active" style="max-height:300px;overflow-y:auto"><div class="empty-card">No records</div></div>
+    <div id="sp-fines" class="profile-tab-content" style="max-height:300px;overflow-y:auto"><div class="empty-card">No fines</div></div>
+    <div id="sp-payments" class="profile-tab-content" style="max-height:300px;overflow-y:auto"><div class="empty-card">No payments</div></div>
+  </div>
+</div>
+
+<!-- BULK IMPORT -->
+<div class="modal-overlay" id="m-bulk-import">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:85vh">
+    <button class="modal-close" onclick="closeModal('m-bulk-import')">✕</button>
+    <div class="modal-title">Bulk Import</div><div class="modal-sub">Upload a CSV to add multiple students at once.</div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:12px;font-family:var(--mono);color:var(--text2);margin-bottom:14px">Required: <span style="color:var(--gold)">name, student_id, email</span></div>
+    <div class="modal-field">
+      <label>CSV File</label>
+      <div class="upload-zone" id="csv-upload-zone" onclick="document.getElementById('csv-file-input').click()">
+        <div id="csv-upload-preview"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="upload-text"><strong>Click to upload CSV</strong></div></div>
+      </div>
+      <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none" onchange="handleCSVSelect(this)"/>
+    </div>
+    <div id="csv-preview" class="csv-preview" style="display:none"></div>
+    <div id="csv-progress" style="display:none"><div style="font-size:12px;font-family:var(--mono);color:var(--text2);margin-bottom:6px" id="csv-progress-text">Importing…</div><div class="progress-bar"><div class="progress-fill" id="csv-progress-bar" style="width:0%"></div></div></div>
+    <div id="csv-result" style="display:none;margin-top:10px"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-bulk-import')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" id="csv-import-btn" disabled onclick="runImport()">Import</button></div>
+  </div>
+</div>
+
+<!-- DAY DETAIL -->
+<div class="modal-overlay" id="m-day-detail">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:85vh">
+    <button class="modal-close" onclick="closeModal('m-day-detail')">✕</button>
+    <div class="modal-title" id="dd-title">April 29, 2026</div>
+    <div class="modal-sub" id="dd-sub">// No events scheduled</div>
+    <div class="day-detail-section">
+      <div class="day-detail-title-sm">Events on this day</div>
+      <div id="dd-events"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" style="border-radius:50px;margin-top:4px" onclick="closeModal('m-day-detail')">Close</button>
+  </div>
+</div>
+
+<!-- SEE ALL MODAL -->
+<div class="modal-overlay" id="m-see-all">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-title" id="see-all-title">All Classes</div>
+    <div class="modal-sub" id="see-all-sub"></div>
+    <div id="see-all-list" class="see-all-list"></div>
+    <button class="btn btn-ghost btn-sm" style="border-radius:50px;margin-top:16px;width:100%" onclick="closeModal('m-see-all')">Close</button>
+  </div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="modal-overlay" id="m-edit-profile">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-edit-profile')">✕</button>
+    <div class="modal-title">Edit Profile</div><div class="modal-sub">Update your profile information.</div>
+    <div class="modal-field"><label>Avatar</label><div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ep-avatar-upload').click()">📤 Upload</button>
+      <button class="btn btn-ghost btn-sm" onclick="captureAvatarPhoto()">📷 Camera</button>
+      <button class="btn btn-danger btn-sm" onclick="removeAvatar()" id="ep-remove-avatar" style="display:none">✕ Remove</button>
+    </div><input type="file" id="ep-avatar-upload" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)"/>
+    <canvas id="ep-avatar-canvas" style="display:none"></canvas>
+    <img id="ep-avatar-preview" src="" style="display:none;width:80px;height:80px;border-radius:50%;margin-top:12px"/>
+    </div>
+    <div class="modal-field"><label>Full Name</label><input type="text" id="ep-name" placeholder="Juan Dela Cruz" value="Juan Dela Cruz"/></div>
+    <div class="modal-field"><label>Email</label><input type="email" id="ep-email" placeholder="your@email.com" value="demo@itrack.app"/></div>
+    <div class="modal-field"><label>Phone (optional)</label><input type="tel" id="ep-phone" placeholder="+63 917 000 0000"/></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-edit-profile')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveEditProfile()">Save</button></div>
+  </div>
+</div>
+
+<!-- LEAVE/DELETE CLASS CONFIRMATION -->
+<div class="modal-overlay" id="m-leave-confirm">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-leave-confirm')">✕</button>
+    <div class="modal-title" style="color:var(--red)">Leave / Delete Class?</div>
+    <div class="modal-sub">This action cannot be undone. All class data and records will be permanently removed.</div>
+    <div style="background:var(--surface2);padding:12px;border-radius:8px;margin:16px 0;border-left:3px solid var(--red)">
+      <div style="font-size:12px;color:var(--text2);line-height:1.5">
+        ⚠️ <strong>Warning:</strong> Leaving this class will delete:<br/>
+        • All attendance records<br/>
+        • All fine data<br/>
+        • All payment information<br/>
+        <strong>This cannot be recovered.</strong>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-leave-confirm')">Cancel</button>
+      <button class="btn btn-danger" style="flex:1;border-radius:50px" onclick="confirmLeaveClass()">Yes, Leave</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE NOTIFICATIONS -->
+<div class="modal-overlay" id="m-profile-notif">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-profile-notif')">✕</button>
+    <div class="modal-title">Notification Preferences</div><div class="modal-sub">Control how you receive notifications.</div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Push Notifications</span><label class="toggle"><input type="checkbox" id="pn-push" checked onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Email Notifications</span><label class="toggle"><input type="checkbox" id="pn-email" onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">SMS Notifications</span><label class="toggle"><input type="checkbox" id="pn-sms" onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-divider"></div>
+    <div class="modal-section-title">Notification Types</div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Attendance Reminders</span><label class="toggle"><input type="checkbox" id="pn-att-reminder" checked onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Fine Alerts</span><label class="toggle"><input type="checkbox" id="pn-fine-alert" checked onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-settings-row"><span style="font-size:13px;font-weight:700;color:var(--text)">Event Updates</span><label class="toggle"><input type="checkbox" id="pn-event-update" checked onchange="updateProfileNotif()"/><span class="toggle-slider"></span></label></div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-profile-notif')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveProfileNotif()">Save</button></div>
+  </div>
+</div>
+
+<!-- THEME SETTINGS -->
+<div class="modal-overlay" id="m-theme-settings">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-theme-settings')">✕</button>
+    <div class="modal-title">Theme</div><div class="modal-sub">Choose your preferred theme.</div>
+    <div class="att-mode-option selected" onclick="selectTheme('dark')" id="theme-dark">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Dark</div><div class="att-mode-desc">Easy on the eyes, default theme</div></div>
+    </div>
+    <div class="att-mode-option" onclick="selectTheme('light')" id="theme-light">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Light</div><div class="att-mode-desc">Bright and clean appearance</div></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-theme-settings')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveTheme()">Save</button></div>
+  </div>
+</div>
+
+<!-- LANGUAGE SETTINGS -->
+<div class="modal-overlay" id="m-language-settings">
+  <div class="modal modal-center" style="margin:auto;position:relative">
+    <button class="modal-close" onclick="closeModal('m-language-settings')">✕</button>
+    <div class="modal-title">Language</div><div class="modal-sub">Select your preferred language.</div>
+    <div class="att-mode-option selected" onclick="selectLanguage('en')" id="lang-en">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">English</div><div class="att-mode-desc">English (US)</div></div>
+    </div>
+    <div class="att-mode-option" onclick="selectLanguage('tl')" id="lang-tl">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Filipino</div><div class="att-mode-desc">Wikang Tagalog</div></div>
+    </div>
+    <div class="att-mode-option" onclick="selectLanguage('es')" id="lang-es">
+      <div class="att-mode-radio"><div class="att-mode-radio-dot"></div></div>
+      <div class="att-mode-info"><div class="att-mode-title">Spanish</div><div class="att-mode-desc">Español</div></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1;border-radius:50px" onclick="closeModal('m-language-settings')">Cancel</button><button class="btn btn-gold" style="flex:1;border-radius:50px" onclick="saveLanguage()">Save</button></div>
+  </div>
+</div>
+
+<!-- HELP & FAQ -->
+<div class="modal-overlay" id="m-help-faq">
+  <div class="modal modal-center" style="margin:auto;position:relative;max-height:90vh">
+    <button class="modal-close" onclick="closeModal('m-help-faq')">✕</button>
+    <div class="modal-title">Help &amp; FAQs</div>
+    <div class="modal-sub">How to use iTrack</div>
+    <div id="faq-list"></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
